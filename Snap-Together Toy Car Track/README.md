@@ -1,6 +1,9 @@
 # Snap-Together Toy Car Track
 
 Simple modular road tiles for Hot Wheels, monster trucks and bigger toy trucks.
+
+![Example layout](images/preview_layout.png)
+![All pieces](images/preview_pieces.png)
 Replaces painter's-tape roads and block walls. Parametric OpenSCAD (`car_track.scad`).
 
 ## How it works
@@ -13,13 +16,13 @@ Replaces painter's-tape roads and block walls. Parametric OpenSCAD (`car_track.s
 ## Pieces (print as many as you like)
 | File | Size | Notes |
 |---|---|---|
-| track_straight | 1x1 | |
-| track_straight_long | 2x1 (320 mm) | 356 mm with tabs: place diagonally on a 350 bed |
-| track_curve | 1x1 | tight 90° |
-| track_curve_big | 2x2 | sweeping 90° |
-| track_tee | 1x1 | T junction |
-| track_cross | 1x1 | 4-way |
-| track_ramp | 60 mm | on/off ramp from the floor |
+| stl/track_straight | 1x1 | |
+| stl/track_straight_long | 2x1 (320 mm) | 356 mm with tabs: place diagonally on a 350 bed |
+| stl/track_curve | 1x1 | tight 90° |
+| stl/track_curve_big | 2x2 | sweeping 90° |
+| stl/track_tee | 1x1 | T junction |
+| stl/track_cross | 1x1 | 4-way |
+| stl/track_ramp | 60 mm | on/off ramp from the floor |
 
 ## Printing
 - `*_body.stl` = the tile. `*_dashes.stl` = centre-line inlay (0.8 mm).
