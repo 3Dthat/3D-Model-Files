@@ -3,8 +3,11 @@
 Single-gang US toggle-size plate (4.5" x 2.75", screws 3-9/32" apart) that holds an
 Aqara Wireless Mini Switch (WXKG11LM, 45 x 45 x 12 mm, CR2032) in place of a toggle switch.
 
-The button snaps into a framed pocket: two flexing fingers (left/right) have a 0.7 mm lip
-over the button's edge. To change the battery, pry it out at the notch on the bottom edge.
+Flush plate (v2, 2026-12-01): the button is held by 8 crush ribs (2 per side) that squeeze it
+0.25 mm per side - nothing flexes, so nothing can snap off. The button face sits flush with the plate.
+Tighter/looser: change `rib_in` (default 0.55). To change the battery, pry it out at the notch on the bottom edge.
+(v1 used flexing snap fingers, which broke when the button was pushed in; still available with `retention="snap"`.)
+Flat/toggle plates still use snap fingers in a raised frame.
 
 ## Files
 - `aqara_plate_flush.stl` - switch removed, wires capped. Recommended. Oversize 3-1/8" x 4-7/8" plate that

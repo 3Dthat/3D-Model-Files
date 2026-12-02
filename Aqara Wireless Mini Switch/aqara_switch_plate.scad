@@ -56,6 +56,12 @@ notch_d    = 3.0;
 cup_wall   = 1.6;    // cup wall that goes into the box (cup is ~49 mm square)
 flush_lip_h = 1.0;   // lip thickness at the plate face (button face sits this far back)
 gap_w      = 1.2;    // gap around each snap finger so it can flex
+// "ribs" = crush-rib friction fit, nothing flexes or breaks (default)
+// "snap" = original flexing snap fingers (broke in testing, 2026-12-01)
+retention  = "ribs";
+rib_in     = 0.55;   // how far each rib sticks into the pocket (0.25 mm squeeze on the button)
+rib_d      = 2.0;    // rib diameter
+rib_pos    = 12;     // ribs at +/- this from the center of each side
 
 /* [Toggle variant] */
 toggle_tip = 20;     // wall to tip of toggle lever (ON) + margin
@@ -157,7 +163,16 @@ module plate() {
 // ---------- flush variant ----------
 fpw = pw;  fcw = pw + 2*cup_wall;
 f_top   = plate_d;
-f_floor = f_top - flush_lip_h - depth_clr - btn_t - tape_t;   // below the wall (negative z)
+f_floor = f_top - (retention == "snap" ? flush_lip_h : 0) - depth_clr - btn_t - tape_t;   // below the wall (negative z)
+
+module crush_ribs() {
+    for (a=[0:90:270]) rotate([0,0,a]) for (t=[-1,1])
+        translate([fpw/2 + rib_d/2 - rib_in, t*rib_pos, f_floor - 0.01]) {
+            cylinder(d=rib_d, h=f_top - 1.5 - f_floor, $fn=24);
+            translate([0,0,f_top - 1.5 - f_floor - 0.01])      // lead-in taper
+                cylinder(d1=rib_d, d2=rib_d - 2*rib_in, h=1.0, $fn=24);
+        }
+}
 
 module flush_plate() {
     difference() {
@@ -174,7 +189,7 @@ module flush_plate() {
         }
         screw_holes();
         // free the two snap fingers: U-shaped gap through plate + cup wall slots
-        for (s=[-1,1]) {
+        if (retention == "snap") for (s=[-1,1]) {
             // gap outside the finger, through the plate
             translate([s*(fcw/2 + gap_w/2 - 0.01), 0, f_floor+2])
                 cube([gap_w, finger_w + 2*gap_w, 50], center=true);
@@ -186,8 +201,12 @@ module flush_plate() {
         // fingernail scoop at the bottom edge for removal
         translate([0, -(fpw/2), f_top]) scale([1,0.6,0.5]) rotate([0,90,0]) cylinder(d=12, h=notch_w, center=true);
     }
+    if (retention == "ribs") intersection() {
+        crush_ribs();
+        translate([0,0,f_floor-1]) rrect(fpw+0.1, fpw+0.1, pr, 50);   // keep ribs inside the pocket
+    }
     // snap lips at the plate face
-    difference() {
+    if (retention == "snap") difference() {
         for (s=[-1,1]) translate([s*(fpw/2 - lip/2 + 0.3), 0, f_top-flush_lip_h/2])
             cube([lip+0.6, finger_w, flush_lip_h], center=true);
         // lead-in chamfer on the inside (back) of the lip
