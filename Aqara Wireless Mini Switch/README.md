@@ -1,0 +1,21 @@
+# Aqara Wireless Mini Switch wall plate
+
+Single-gang US toggle-size plate (4.5" x 2.75", screws 3-9/32" apart) that holds an
+Aqara Wireless Mini Switch (WXKG11LM, 45 x 45 x 12 mm, CR2032) in place of a toggle switch.
+
+The button snaps into a framed pocket: two flexing fingers (left/right) have a 0.7 mm lip
+over the button's edge. To change the battery, pry it out at the notch on the bottom edge.
+
+## Files
+- `aqara_plate_flat.stl` - switch removed, wires capped. Recommended; frame stands ~10 mm off the plate.
+- `aqara_plate_toggle.stl` - switch left in and taped ON; a taller boss (~33 mm) hides the toggle lever.
+- `aqara_switch_plate.scad` - parametric source (`variant`, `btn_t`, `tape_t`, `clear`, `lip`, `toggle_tip`...).
+
+## Wiring note
+The wireless button doesn't switch power. The light circuit must stay on all the time
+(smart bulb or smart relay), controlled by the button through the Aqara hub.
+Either remove the switch and wire-nut the line and load together (flat plate), or leave the switch ON (toggle plate).
+
+## Printing
+Print back-side down, no supports (the 54 x 106 mm back recess bridges). 4 walls.
+If the fit is loose or tight, adjust `clear` (default 0.3 mm) or `lip`.

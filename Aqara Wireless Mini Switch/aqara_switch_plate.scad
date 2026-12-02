@@ -1,0 +1,153 @@
+// Aqara Wireless Mini Switch wall plate (single-gang, US toggle size)
+// Replaces a toggle switch plate; the Aqara button snaps into a framed pocket.
+// Units: mm. z = 0 is the wall surface.
+
+/* [Variant] */
+// "flat"   = toggle switch removed, wires capped (recommended, slimmest)
+// "toggle" = switch left in place, locked ON; boss hides the toggle lever
+variant = "flat";
+
+/* [Aqara Wireless Mini Switch WXKG11LM: 45 x 45 x 12 mm per aqara.com spec] */
+btn_w      = 45.0;   // button outside width (square)
+btn_t      = 12.0;   // button thickness
+btn_r      = 10.0;   // button corner radius
+tape_t     = 0.0;    // set ~1.0 if you keep the foam tape on the back
+clear      = 0.3;    // pocket clearance per side
+depth_clr  = 0.2;    // extra pocket depth
+
+/* [Plate: standard single-gang toggle] */
+plate_w    = 69.85;  // 2.75"
+plate_h    = 114.3;  // 4.5"
+plate_d    = 5.0;    // plate thickness at the edge
+plate_r    = 3.0;
+bevel      = 1.6;    // front edge chamfer
+screw_sp   = 83.34;  // 3-9/32" screw spacing
+screw_d    = 3.8;    // 6-32 clearance
+head_d     = 7.6;    // countersink diameter
+recess_w   = 54;     // back recess for yoke / box ears
+recess_h   = 106;
+recess_d   = 2.0;
+
+/* [Pocket frame] */
+wall       = 2.4;    // frame wall thickness
+floor_t    = 1.6;
+lip        = 0.7;    // snap lip overhang over the button top edge (left/right)
+lip_h      = 1.2;    // lip thickness
+finger_w   = 22;     // width of each flexing snap finger
+slot_w     = 1.2;    // relief slot width beside each finger
+notch_w    = 14;     // pry notch in bottom wall (for removal)
+notch_d    = 3.0;
+
+/* [Toggle variant] */
+toggle_tip = 20;     // wall to tip of toggle lever (ON) + margin
+toggle_w   = 16;     // cavity width around lever
+toggle_h   = 34;     // cavity height around lever
+
+$fn = 64;
+
+pw   = btn_w + 2*clear;                       // pocket width
+pr   = btn_r + clear;
+fw   = pw + 2*wall;                           // frame outer width
+fr   = pr + wall;
+floor_z = (variant == "toggle") ? toggle_tip + floor_t : recess_d + floor_t;
+top_z   = floor_z + btn_t + tape_t + depth_clr + lip_h;   // frame top
+
+module rrect(w, h, r, t) {
+    linear_extrude(t) offset(r) square([w-2*r, h-2*r], center=true);
+}
+
+module plate_body() {
+    hull() {
+        rrect(plate_w, plate_h, plate_r, plate_d - bevel);
+        translate([0,0,plate_d-bevel-0.01])
+            rrect(plate_w-2*bevel, plate_h-2*bevel, max(plate_r-bevel,0.5), bevel+0.01);
+    }
+}
+
+module frame_body() {
+    // frame rises from the plate; chamfered top edge
+    hull() {
+        translate([0,0,0.5]) rrect(fw + (variant=="toggle" ? 8 : 0), fw + (variant=="toggle" ? 8 : 0), fr, 0.01);
+        translate([0,0,top_z-1.0]) rrect(fw, fw, fr, 0.01);
+        translate([0,0,top_z-0.01]) rrect(fw-2, fw-2, fr-1, 0.01);
+    }
+}
+
+module pocket() {
+    // main pocket, open to the top
+    translate([0,0,floor_z]) rrect(pw, pw, pr, top_z);
+}
+
+module lips_cut() {
+    // remove lip overhang everywhere except on the two snap fingers (left/right)
+    translate([0,0,top_z-lip_h-0.01]) difference() {
+        rrect(pw, pw, pr, lip_h+1);
+        for (s=[-1,1]) translate([s*(pw/2 - lip/2 + 0.01), 0, -1])
+            cube([lip+0.02, finger_w, lip_h+4], center=true);
+    }
+}
+
+module lip_chamfer() {
+    // lead-in so the button pushes the fingers outward
+    for (s=[-1,1])
+        translate([s*(pw/2 - lip), 0, top_z]) rotate([0, s*45, 0])
+            cube([lip*2.2, finger_w+1, lip*2.2], center=true);
+}
+
+module finger_slots() {
+    for (s=[-1,1]) for (t=[-1,1])
+        translate([s*(fw/2 - wall/2 - 1), t*(finger_w/2 + slot_w/2), (floor_z+top_z)/2 + 1.5])
+            cube([wall+4, slot_w, top_z - floor_z - 2.5 + 0.02], center=true);
+}
+
+module pry_notch() {
+    translate([0, -(pw/2 + wall/2), top_z - notch_d/2 + 0.01])
+        cube([notch_w, wall+4, notch_d+0.02], center=true);
+}
+
+module screw_holes() {
+    for (s=[-1,1]) translate([0, s*screw_sp/2, 0]) {
+        translate([0,0,-1]) cylinder(d=screw_d, h=plate_d+2);
+        translate([0,0,plate_d-(head_d-screw_d)/2]) cylinder(d1=screw_d, d2=head_d, h=(head_d-screw_d)/2+0.01);
+        translate([0,0,plate_d]) cylinder(d=head_d, h=1);
+    }
+}
+
+module plate() {
+    difference() {
+        union() { plate_body(); frame_body(); }
+        pocket();
+        translate([0,0,-0.01]) rrect(recess_w, recess_h, 4, recess_d);
+        if (variant == "toggle")
+            translate([0,0,-0.01]) rrect(toggle_w, toggle_h, 3, toggle_tip);
+        screw_holes();
+        finger_slots();
+        pry_notch();
+    }
+    // snap lips
+    difference() {
+        intersection() {
+            translate([0,0,top_z-lip_h]) rrect(pw+0.02, pw+0.02, pr, lip_h);
+            union() for (s=[-1,1]) translate([s*(pw/2 - lip/2), 0, top_z-lip_h/2])
+                cube([lip, finger_w, lip_h], center=true);
+        }
+        lip_chamfer();
+    }
+}
+
+// Dummy button for previews
+module aqara_button() {
+    color("white") translate([0,0,floor_z + tape_t])
+        difference() {
+            rrect(btn_w, btn_w, btn_r, btn_t);
+            translate([0,0,btn_t-0.3]) difference() { cylinder(d=26.4, h=1); cylinder(d=26, h=1); }
+        }
+}
+
+part = "plate";  // plate | assembly | section
+if (part == "plate") plate();
+else if (part == "section") {
+    difference() { color("SlateGray") plate(); translate([-100, -200, -50]) cube([200, 200, 200]); }
+    difference() { aqara_button(); translate([-100, -200, -50]) cube([200, 200, 200]); }
+}
+else { color("SlateGray") plate(); aqara_button(); }
