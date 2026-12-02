@@ -7,15 +7,20 @@ The button snaps into a framed pocket: two flexing fingers (left/right) have a 0
 over the button's edge. To change the battery, pry it out at the notch on the bottom edge.
 
 ## Files
-- `aqara_plate_flat.stl` - switch removed, wires capped. Recommended; frame stands ~10 mm off the plate.
+- `aqara_plate_flush.stl` - switch removed, wires capped. Recommended. The button sinks into the box in a
+  49 x 49 mm cup (reaches ~10 mm behind the wall); its face sits 1 mm behind the plate front.
+  Needs a box at least ~50 mm wide inside with the wires pushed to the sides.
+- `aqara_plate_flat.stl` - switch removed; button sits in a raised frame ~10 mm off the plate.
 - `aqara_plate_toggle.stl` - switch left in and taped ON; a taller boss (~33 mm) hides the toggle lever.
 - `aqara_switch_plate.scad` - parametric source (`variant`, `btn_t`, `tape_t`, `clear`, `lip`, `toggle_tip`...).
 
 ## Wiring note
 The wireless button doesn't switch power. The light circuit must stay on all the time
 (smart bulb or smart relay), controlled by the button through the Aqara hub.
-Either remove the switch and wire-nut the line and load together (flat plate), or leave the switch ON (toggle plate).
+Either remove the switch and wire-nut the line and load together (flush or flat plate), or leave the switch ON (toggle plate).
 
 ## Printing
-Print back-side down, no supports (the 54 x 106 mm back recess bridges). 4 walls.
+- Flush plate: print FACE DOWN (cup pointing up), no supports.
+- Flat/toggle plates: print back-side down, no supports (the 54 x 106 mm back recess bridges).
+- 4 walls.
 If the fit is loose or tight, adjust `clear` (default 0.3 mm) or `lip`.

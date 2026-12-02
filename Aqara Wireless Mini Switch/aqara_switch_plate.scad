@@ -3,9 +3,10 @@
 // Units: mm. z = 0 is the wall surface.
 
 /* [Variant] */
-// "flat"   = toggle switch removed, wires capped (recommended, slimmest)
+// "flush"  = switch removed; button sinks into the box, face flush with plate (recommended)
+// "flat"   = switch removed; button sits in a raised frame on the plate
 // "toggle" = switch left in place, locked ON; boss hides the toggle lever
-variant = "flat";
+variant = "flush";
 
 /* [Aqara Wireless Mini Switch WXKG11LM: 45 x 45 x 12 mm per aqara.com spec] */
 btn_w      = 45.0;   // button outside width (square)
@@ -37,6 +38,11 @@ finger_w   = 22;     // width of each flexing snap finger
 slot_w     = 1.2;    // relief slot width beside each finger
 notch_w    = 14;     // pry notch in bottom wall (for removal)
 notch_d    = 3.0;
+
+/* [Flush variant] */
+cup_wall   = 1.6;    // cup wall that goes into the box (cup is ~49 mm square)
+flush_lip_h = 1.0;   // lip thickness at the plate face (button face sits this far back)
+gap_w      = 1.2;    // gap around each snap finger so it can flex
 
 /* [Toggle variant] */
 toggle_tip = 20;     // wall to tip of toggle lever (ON) + margin
@@ -135,9 +141,51 @@ module plate() {
     }
 }
 
+// ---------- flush variant ----------
+fpw = pw;  fcw = pw + 2*cup_wall;
+f_top   = plate_d;
+f_floor = f_top - flush_lip_h - depth_clr - btn_t - tape_t;   // below the wall (negative z)
+
+module flush_plate() {
+    difference() {
+        union() {
+            plate_body();
+            translate([0,0,f_floor-floor_t]) rrect(fcw, fcw, pr+cup_wall, f_top-(f_floor-floor_t)-bevel);
+        }
+        // pocket
+        translate([0,0,f_floor]) rrect(fpw, fpw, pr, 50);
+        // back recess (ring around the cup)
+        translate([0,0,-0.01]) difference() {
+            rrect(recess_w, recess_h, 4, recess_d);
+            translate([0,0,-1]) rrect(fcw, fcw, pr+cup_wall, recess_d+2);
+        }
+        screw_holes();
+        // free the two snap fingers: U-shaped gap through plate + cup wall slots
+        for (s=[-1,1]) {
+            // gap outside the finger, through the plate
+            translate([s*(fcw/2 + gap_w/2 - 0.01), 0, f_floor+2])
+                cube([gap_w, finger_w + 2*gap_w, 50], center=true);
+            // slots each side of finger in the cup wall + plate
+            for (t=[-1,1])
+                translate([s*(fpw/2 + (cup_wall+gap_w)/2), t*(finger_w/2 + gap_w/2), f_floor + 3 + 25])
+                    cube([cup_wall+gap_w+0.02, gap_w, 50], center=true);
+        }
+        // fingernail scoop at the bottom edge for removal
+        translate([0, -(fpw/2), f_top]) scale([1,0.6,0.5]) rotate([0,90,0]) cylinder(d=12, h=notch_w, center=true);
+    }
+    // snap lips at the plate face
+    difference() {
+        for (s=[-1,1]) translate([s*(fpw/2 - lip/2 + 0.3), 0, f_top-flush_lip_h/2])
+            cube([lip+0.6, finger_w, flush_lip_h], center=true);
+        // lead-in chamfer on the inside (back) of the lip
+        for (s=[-1,1]) translate([s*(fpw/2 - lip), 0, f_top-flush_lip_h]) rotate([0, s*45, 0])
+            cube([lip*1.6, finger_w+1, lip*1.6], center=true);
+    }
+}
+
 // Dummy button for previews
 module aqara_button() {
-    color("white") translate([0,0,floor_z + tape_t])
+    color("white") translate([0,0,(variant=="flush" ? f_floor : floor_z) + tape_t])
         difference() {
             rrect(btn_w, btn_w, btn_r, btn_t);
             translate([0,0,btn_t-0.3]) difference() { cylinder(d=26.4, h=1); cylinder(d=26, h=1); }
@@ -145,9 +193,10 @@ module aqara_button() {
 }
 
 part = "plate";  // plate | assembly | section
-if (part == "plate") plate();
+module the_plate() { if (variant == "flush") flush_plate(); else plate(); }
+if (part == "plate") the_plate();
 else if (part == "section") {
-    difference() { color("SlateGray") plate(); translate([-100, -200, -50]) cube([200, 200, 200]); }
+    difference() { color("SlateGray") the_plate(); translate([-100, -200, -50]) cube([200, 200, 200]); }
     difference() { aqara_button(); translate([-100, -200, -50]) cube([200, 200, 200]); }
 }
-else { color("SlateGray") plate(); aqara_button(); }
+else { color("SlateGray") the_plate(); aqara_button(); }
