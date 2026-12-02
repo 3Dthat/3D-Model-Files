@@ -7,7 +7,10 @@ The button snaps into a framed pocket: two flexing fingers (left/right) have a 0
 over the button's edge. To change the battery, pry it out at the notch on the bottom edge.
 
 ## Files
-- `aqara_plate_flush.stl` - switch removed, wires capped. Recommended. The button sinks into the box in a
+- `aqara_plate_flush.stl` - switch removed, wires capped. Recommended. Oversize 3-1/8" x 4-7/8" plate that
+  screws straight into the drywall with #6 screws 104 mm apart (52 mm above/below center, outside the hole).
+- `aqara_plate_flush_boxscrews.stl` - same flush plate, standard size, screws into the box ears (3-9/32").
+- Flush details: The button sinks into the box in a
   49 x 49 mm cup (reaches ~10 mm behind the wall); its face sits 1 mm behind the plate front.
   Needs a box at least ~50 mm wide inside with the wires pushed to the sides.
 - `aqara_plate_flat.stl` - switch removed; button sits in a raised frame ~10 mm off the plate.

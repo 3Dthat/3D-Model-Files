@@ -17,17 +17,30 @@ clear      = 0.3;    // pocket clearance per side
 depth_clr  = 0.2;    // extra pocket depth
 
 /* [Plate: standard single-gang toggle] */
-plate_w    = 69.85;  // 2.75"
-plate_h    = 114.3;  // 4.5"
+/* [Mounting] */
+// "drywall" = screws go straight into the wall above/below the hole (flush variant only)
+// "box"     = standard 3-9/32" screws into the box / switch yoke
+mount      = "drywall";
+dw_plate_w = 79.4;   // 3-1/8" (midway/oversize plate, covers ragged hole edges)
+dw_plate_h = 123.8;  // 4-7/8"
+dw_screw_sp = 104;   // screws 52 mm above/below center, clear of a ~3"(76 mm) hole
+dw_screw_d = 4.2;    // #6 drywall screw clearance
+dw_head_d  = 8.8;    // #6 bugle head
+
+drywall = (variant == "flush" && mount == "drywall");
+std_plate_w = 69.85;  // 2.75"
+std_plate_h = 114.3;  // 4.5"
+plate_w    = drywall ? dw_plate_w : std_plate_w;
+plate_h    = drywall ? dw_plate_h : std_plate_h;
 plate_d    = 5.0;    // plate thickness at the edge
 plate_r    = 3.0;
 bevel      = 1.6;    // front edge chamfer
-screw_sp   = 83.34;  // 3-9/32" screw spacing
-screw_d    = 3.8;    // 6-32 clearance
-head_d     = 7.6;    // countersink diameter
+screw_sp   = drywall ? dw_screw_sp : 83.34;  // 3-9/32" screw spacing
+screw_d    = drywall ? dw_screw_d  : 3.8;    // 6-32 clearance
+head_d     = drywall ? dw_head_d   : 7.6;    // countersink diameter
 recess_w   = 54;     // back recess for yoke / box ears
 recess_h   = 106;
-recess_d   = 2.0;
+recess_d   = drywall ? 0 : 2.0;   // plate sits flat on drywall
 
 /* [Pocket frame] */
 wall       = 2.4;    // frame wall thickness
@@ -155,7 +168,7 @@ module flush_plate() {
         // pocket
         translate([0,0,f_floor]) rrect(fpw, fpw, pr, 50);
         // back recess (ring around the cup)
-        translate([0,0,-0.01]) difference() {
+        if (recess_d > 0) translate([0,0,-0.01]) difference() {
             rrect(recess_w, recess_h, 4, recess_d);
             translate([0,0,-1]) rrect(fcw, fcw, pr+cup_wall, recess_d+2);
         }
