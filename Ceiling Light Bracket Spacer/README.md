@@ -1,10 +1,12 @@
 # Ceiling Light Bracket Spacer
 
-Flat 3D-printed spacer that sits between a ceiling electrical box and the light fixture's crossbar, dropping the crossbar 7 mm lower.
+Flat 3D-printed spacer that sits between a ceiling electrical box and the light fixture's crossbar (100 mm stamped steel crossbar), dropping the crossbar 7 mm lower.
 
-- Size: 144 x 22 x 7 mm
-- Box screw slots: 97.9 mm center to center (caliper), 4.6 mm wide (8-32 clearance), +/-3 mm of slot travel
-- 13 mm center hole for the fixture nipple / wires
-- Source: `light_bracket_spacer.py` (manifold3d); edit the constants at the top to change sizes
+- Size: 100 x 22 x 7 mm, same footprint as the crossbar
+- Box-screw slots copy the crossbar slots (5.2 mm wide, 8-32), fits standard 3.5 in box spacing
+- Four 4.8 mm through-holes line up with the crossbar's small threaded holes so the fixture screws pass through
+- 14.5 mm hole clears the raised center collar; 8.5 mm hole clears the ground screw thread
+- 1.5 mm pockets on the crossbar side clear the two dimples and the stamped bump strip
+- Source: `light_bracket_spacer.py` (manifold3d)
 
-Print flat, ASA/PETG, 100% infill or 4+ walls. Use 8-32 box screws about 7 mm longer than the originals.
+Print pocket side up (STL is already oriented), ASA, 4 walls, 100% infill. Box screws must be about 7 mm longer than the originals.
