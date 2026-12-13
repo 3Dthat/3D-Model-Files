@@ -1,9 +1,10 @@
-# Orbiter v2.0 Sensor Housing (ECAS fitting) - switch moved back
+# Orbiter v2.0 Sensor Housing (ECAS fitting) - switch moved back, fits Orbiter v2.5
 
-The ball was holding the microswitch on with no filament loaded. The two switch pin holes are moved straight back (+Y, away from the ball). Nothing else changed.
+The ball was holding the microswitch on with no filament loaded. The two switch pin holes are moved straight back (+Y, away from the ball). The motor ears are also opened up so they fit the Orbiter v2.5 without breaking: motor bore radius 18.3 -> 18.6 mm (behind the front plate only). That leaves about 0.5 mm clearance as the motor passes the ear tips, where the original had about 0.2 mm, and 0.3 mm all round once seated.
 
-- `switch-back-0.5mm`: recommended first try
-- `switch-back-0.3mm` / `switch-back-0.8mm`: if 0.5 is still always on (use 0.8) or never triggers (use 0.3)
+- `v2.5-fit-switch-back-0.5mm`: recommended first try
+- `v2.5-fit-switch-back-0.3mm` / `v2.5-fit-switch-back-0.8mm`: if 0.5 is still always on (use 0.8) or never triggers (use 0.3)
 
 By the geometry, the 6 mm ball's far side moves from about Y 5.9 (no filament) to 6.6-6.9 (filament loaded), so there is only about 0.7-1 mm of travel to work with.
 `move_switch_back.py <in.step> <out.step> <out.stl> <mm>` regenerates any offset (needs `cadquery-ocp`).
+`open_motor_ears.py <in.step> <R> <out.step> <out.stl> 3.28` re-applies the motor bore radius.
