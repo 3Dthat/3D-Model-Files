@@ -9,6 +9,6 @@ By the geometry, the 6 mm ball's far side moves from about Y 5.9 (no filament) t
 `move_switch_back.py <in.step> <out.step> <out.stl> <mm>` regenerates any offset (needs `cadquery-ocp`).
 `open_motor_ears.py <in.step> <R> <out.step> <out.stl> 3.28` re-applies the motor bore radius.
 
-## Ears moved back (`-ears-back-3mm/5mm/8mm`)
-On the v2.5 the ears couldn't reach back far enough around the motor, so they were breaking. In these versions the housing is stretched at Y=19.25 by 3, 5 or 8 mm. The ear lugs are then trimmed back to their original 3.1 mm thickness, so they sit that much further back, and the arms bridge the gap. Ear screw holes go from 3.3 to 3.6 mm. All three keep the 0.5 mm switch offset and the v2.5 motor-bore fit.
+## Ears moved back (`-ears-back-1mm/2mm/3mm/5mm/8mm`)
+On the v2.5 the ears couldn't reach back far enough around the motor, so they were breaking. In these versions the housing is stretched at Y=19.25 by 1, 2, 3, 5 or 8 mm. The ear lugs are then trimmed back to their original 3.1 mm thickness, so they sit that much further back, and the arms bridge the gap. Ear screw holes go from 3.3 to 3.6 mm. All of them keep the 0.5 mm switch offset and the v2.5 motor-bore fit.
 Regenerate: `extend_back.py <in> <tmp.step> <tmp.stl> <mm> 1.8`, then `trim_ears.py <tmp.step> <out.step> <out.stl> <mm>`.
