@@ -109,7 +109,8 @@ module carrier() {
     }
     translate([0, 0, tube_top - tube_len + 2]) cylinder(d = tube_id, h = tube_len - 6);   // 4 mm cap under the neck
     // lead-in chamfer at the tube top so the spool slides on
-    translate([0, 0, tube_top - 3]) difference() { cylinder(d = tube_d + 1, h = 4); cylinder(d1 = tube_d, d2 = tube_d - 6, h = 3); }
+    // (cutter stops at the tube top; an earlier version ran 1 mm higher and cut through the neck)
+    translate([0, 0, tube_top - 3]) difference() { cylinder(d = tube_d + 1, h = 3); translate([0, 0, -0.01]) cylinder(d1 = tube_d, d2 = tube_d - 8, h = 4.02); }
     // lightening holes in the flange
     for (a = [0:60:359]) rotate(a) translate([(tube_d/2 + flange_d/2)/2 + 2, 0, tube_top - tube_len - flange_t - 1])
       cylinder(d = 14, h = flange_t + 2);
